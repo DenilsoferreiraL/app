@@ -482,25 +482,25 @@ export default function HomePage() {
                       </div>
                     </div>
                   </DialogTrigger>
-                <DialogContent className="max-w-4xl">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="relative aspect-square">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className="object-cover rounded-lg"
-                      />
+                  <DialogContent className="max-w-4xl">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="relative aspect-square">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className="object-cover rounded-lg"
+                        />
+                      </div>
+                      <div className="flex flex-col justify-center">
+                        <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
+                        <p className="text-gray-600 mb-4">
+                          {item.type} • {item.guests}
+                        </p>
+                        <p className="text-gray-700">{item.description}</p>
+                      </div>
                     </div>
-                    <div className="flex flex-col justify-center">
-                      <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
-                      <p className="text-gray-600 mb-4">
-                        {item.type} • {item.guests}
-                      </p>
-                      <p className="text-gray-700">{item.description}</p>
-                    </div>
-                  </div>
-                </DialogContent>
+                  </DialogContent>
                 </Dialog>
               </ScrollReveal>
             ))}
