@@ -297,35 +297,57 @@ function Footer() {
 
 export default function HomePage() {
   const [selectedImage, setSelectedImage] = useState(null)
+  const [scrollY, setScrollY] = useState(0)
+  const heroRef = useRef(null)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
     <div className="min-h-screen">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
+      {/* Hero Section com Parallax */}
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+        <div 
+          className="absolute inset-0 z-0 parallax-bg"
+          style={{
+            transform: `translateY(${scrollY * 0.5}px)`,
+          }}
+        >
           <Image
             src="https://images.unsplash.com/photo-1640439505734-3851b53e5035"
             alt="Casamento elegante"
             fill
-            className="object-cover"
+            className="object-cover scale-110"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         </div>
         <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6 animate-fadeInUp">
             Transformando Momentos em Memórias Inesquecíveis
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-100">
+          <p className="text-xl md:text-2xl mb-8 text-gray-100 animate-fadeInUp animate-delay-200">
             Organização impecável, tranquilidade absoluta e experiência premium para o seu evento dos sonhos
           </p>
-          <Link href="/contato">
-            <Button size="lg" className="text-lg px-8 py-6 bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
-              Solicitar Atendimento
-            </Button>
-          </Link>
+          <div className="animate-fadeInUp animate-delay-400">
+            <Link href="/contato">
+              <Button size="lg" className="luxury-button text-lg px-8 py-6 bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0] shadow-xl hover:shadow-2xl">
+                Solicitar Atendimento
+              </Button>
+            </Link>
+          </div>
+        </div>
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2">
+            <div className="w-1.5 h-3 bg-white/70 rounded-full animate-pulse" />
+          </div>
         </div>
       </section>
 
