@@ -1,45 +1,529 @@
 'use client'
 
-import { useEffect } from "react";
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { Menu, X, Calendar, Heart, Users, Sparkles, CheckCircle2, Star } from 'lucide-react'
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await fetch('/api/');
-      const data = await response.json();
-      console.log(data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+const services = [
+  {
+    title: 'Cerimonial Completo',
+    description: 'Planejamento integral do seu evento, desde a concepção até a execução final, garantindo cada detalhe pensado com carinho e precisão.',
+    icon: Heart,
+  },
+  {
+    title: 'Assessoria do Dia',
+    description: 'Coordenação completa no dia do evento, permitindo que você aproveite cada momento enquanto cuido de toda a logística e timing.',
+    icon: CheckCircle2,
+  },
+  {
+    title: 'Planejamento Estratégico',
+    description: 'Desenvolvimento de cronograma detalhado, gestão de orçamento e alinhamento de expectativas para um evento memorável.',
+    icon: Calendar,
+  },
+  {
+    title: 'Curadoria de Fornecedores',
+    description: 'Seleção criteriosa dos melhores profissionais do mercado, alinhados ao estilo e orçamento do seu evento.',
+    icon: Users,
+  },
+  {
+    title: 'Gestão de Cronograma',
+    description: 'Organização minuciosa de todas as etapas, ensaios e prazos, garantindo tranquilidade em todo o processo.',
+    icon: Sparkles,
+  },
+  {
+    title: 'Coordenação Total',
+    description: 'Gerenciamento completo de fornecedores, equipe e logística, assegurando que tudo flua perfeitamente.',
+    icon: Star,
+  },
+]
+
+const timeline = [
+  {
+    title: 'Reunião Inicial',
+    description: 'Conhecemos suas expectativas, sonhos e estilo. Entendemos a essência do evento que você deseja criar.',
+  },
+  {
+    title: 'Definição de Estilo',
+    description: 'Desenvolvemos um conceito único e personalizado, alinhado à sua personalidade e ao propósito do evento.',
+  },
+  {
+    title: 'Planejamento Completo',
+    description: 'Criamos um cronograma detalhado, orçamento estratégico e checklist completo para cada etapa.',
+  },
+  {
+    title: 'Curadoria de Fornecedores',
+    description: 'Selecionamos e coordenamos os melhores profissionais do mercado para compor sua equipe dos sonhos.',
+  },
+  {
+    title: 'Ensaios e Checagens',
+    description: 'Realizamos ensaios, validações e ajustes finais para garantir que tudo esteja perfeito.',
+  },
+  {
+    title: 'Execução Impecável',
+    description: 'No dia do evento, coordeno cada detalhe para que você apenas aproveite e celebre.',
+  },
+]
+
+const portfolio = [
+  {
+    id: 1,
+    title: 'Casamento Clássico Elegante',
+    type: 'Casamento',
+    guests: '200 convidados',
+    description: 'Cerimônia sofisticada com decoração atemporal, tons neutros e muita elegância. Um dia memorável repleto de emoção e refinamento.',
+    image: 'https://images.unsplash.com/photo-1640439505734-3851b53e5035',
+  },
+  {
+    id: 2,
+    title: 'Preparação da Noiva',
+    type: 'Casamento',
+    guests: 'Cerimônia íntima',
+    description: 'Momento especial da preparação da noiva, com decoração floral delicada e ambiente acolhedor.',
+    image: 'https://images.unsplash.com/photo-1649728548818-869335dc42ef',
+  },
+  {
+    id: 3,
+    title: 'Romance ao Entardecer',
+    type: 'Casamento',
+    guests: '150 convidados',
+    description: 'Celebração romântica ao pôr do sol, com atmosfera intimista e decoração minimalista elegante.',
+    image: 'https://images.unsplash.com/photo-1537274385128-70bd700a529c',
+  },
+  {
+    id: 4,
+    title: 'Decoração Premium',
+    type: 'Evento Social',
+    guests: '100 convidados',
+    description: 'Mesa decorada com arranjos florais sofisticados em tons clássicos, ideal para celebrações refinadas.',
+    image: 'https://images.unsplash.com/photo-1579890122495-1a19192951d9',
+  },
+  {
+    id: 5,
+    title: 'Evento Corporativo',
+    type: 'Corporativo',
+    guests: '80 convidados',
+    description: 'Evento empresarial com ambientação elegante e moderna, transmitindo profissionalismo e sofisticação.',
+    image: 'https://images.unsplash.com/photo-1632924154985-1a10fa02f6fe',
+  },
+  {
+    id: 6,
+    title: 'Grande Celebração',
+    type: 'Casamento',
+    guests: '300 convidados',
+    description: 'Casamento grandioso com coordenação impecável de todos os detalhes e cerimônia emocionante.',
+    image: 'https://images.unsplash.com/photo-1707193393405-f40dab461fbe',
+  },
+]
+
+const testimonials = [
+  {
+    name: 'Carolina & Rafael',
+    event: 'Casamento',
+    text: 'Isabella transformou nosso casamento em um sonho realizado. Cada detalhe foi pensado com tanto carinho e profissionalismo que pudemos aproveitar cada segundo do nosso dia especial sem nenhuma preocupação. Simplesmente perfeito!',
+    rating: 5,
+  },
+  {
+    name: 'Mariana Silva',
+    event: 'Evento Corporativo',
+    text: 'Contratamos Isabella para organizar nosso evento de lançamento e o resultado superou todas as expectativas. Sua organização impecável e atenção aos detalhes fizeram toda a diferença. Altamente recomendada!',
+    rating: 5,
+  },
+  {
+    name: 'Juliana & Pedro',
+    event: 'Casamento',
+    text: 'Não temos palavras para agradecer o trabalho excepcional da Isabella. Ela entendeu perfeitamente nossa visão e trouxe à vida um casamento ainda mais lindo do que imaginávamos. Sua dedicação e cuidado com cada detalhe fizeram toda a diferença.',
+    rating: 5,
+  },
+]
+
+function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-20">
+          <Link href="/" className="text-2xl font-serif font-bold text-gray-900">
+            Isabella Martins
+          </Link>
 
-function App() {
-  return (
-    <div className="App">
-      <Home />
-    </div>
-  );
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link href="/" className="text-gray-700 hover:text-gray-900 transition-colors">
+              Home
+            </Link>
+            <Link href="/sobre" className="text-gray-700 hover:text-gray-900 transition-colors">
+              Sobre
+            </Link>
+            <Link href="/servicos" className="text-gray-700 hover:text-gray-900 transition-colors">
+              Serviços
+            </Link>
+            <Link href="/portfolio" className="text-gray-700 hover:text-gray-900 transition-colors">
+              Portfólio
+            </Link>
+            <Link href="/contato">
+              <Button className="bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
+                Contato
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mobile Navigation Toggle */}
+          <button
+            className="md:hidden"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation Menu */}
+        {isOpen && (
+          <div className="md:hidden py-4 space-y-4">
+            <Link
+              href="/"
+              className="block text-gray-700 hover:text-gray-900"
+              onClick={() => setIsOpen(false)}
+            >
+              Home
+            </Link>
+            <Link
+              href="/sobre"
+              className="block text-gray-700 hover:text-gray-900"
+              onClick={() => setIsOpen(false)}
+            >
+              Sobre
+            </Link>
+            <Link
+              href="/servicos"
+              className="block text-gray-700 hover:text-gray-900"
+              onClick={() => setIsOpen(false)}
+            >
+              Serviços
+            </Link>
+            <Link
+              href="/portfolio"
+              className="block text-gray-700 hover:text-gray-900"
+              onClick={() => setIsOpen(false)}
+            >
+              Portfólio
+            </Link>
+            <Link
+              href="/contato"
+              className="block"
+              onClick={() => setIsOpen(false)}
+            >
+              <Button className="w-full bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
+                Contato
+              </Button>
+            </Link>
+          </div>
+        )}
+      </div>
+    </nav>
+  )
 }
 
-export default App;
+function Footer() {
+  return (
+    <footer className="bg-gray-50 border-t border-gray-100">
+      <div className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h3 className="text-xl font-serif font-bold mb-4">Isabella Martins</h3>
+            <p className="text-gray-600">
+              Cerimonialista especializada em transformar momentos especiais em memórias inesquecíveis.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-4">Links Rápidos</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/sobre" className="text-gray-600 hover:text-gray-900">
+                  Sobre
+                </Link>
+              </li>
+              <li>
+                <Link href="/servicos" className="text-gray-600 hover:text-gray-900">
+                  Serviços
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" className="text-gray-600 hover:text-gray-900">
+                  Portfólio
+                </Link>
+              </li>
+              <li>
+                <Link href="/contato" className="text-gray-600 hover:text-gray-900">
+                  Contato
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-4">Contato</h4>
+            <p className="text-gray-600 mb-2">WhatsApp: {whatsappNumber}</p>
+            <Link
+              href={`https://wa.me/${whatsappNumber?.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button className="mt-2 bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
+                Fale Comigo
+              </Button>
+            </Link>
+          </div>
+        </div>
+        <div className="mt-8 pt-8 border-t border-gray-200 text-center text-gray-600 text-sm">
+          <p>&copy; {new Date().getFullYear()} Isabella Martins Cerimonial. Todos os direitos reservados.</p>
+          <Link href="/privacidade" className="hover:text-gray-900 ml-2">
+            Política de Privacidade
+          </Link>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export default function HomePage() {
+  const [selectedImage, setSelectedImage] = useState(null)
+
+  return (
+    <div className="min-h-screen">
+      <Navigation />
+
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1640439505734-3851b53e5035"
+            alt="Casamento elegante"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        </div>
+        <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">
+            Transformando Momentos em Memórias Inesquecíveis
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-gray-100">
+            Organização impecável, tranquilidade absoluta e experiência premium para o seu evento dos sonhos
+          </p>
+          <Link href="/contato">
+            <Button size="lg" className="text-lg px-8 py-6 bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
+              Solicitar Atendimento
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl font-serif font-bold mb-6">Sobre Isabella Martins</h2>
+            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-8" />
+            <p className="text-lg text-gray-700 mb-6">
+              Com anos de experiência na organização de eventos sofisticados, dedico-me a transformar sonhos em realidade através de uma organização impecável e atenção aos mínimos detalhes.
+            </p>
+            <p className="text-lg text-gray-700 mb-8">
+              Cada evento é único e merece ser tratado com sensibilidade, precisão e um olhar refinado que traduz sua essência em cada elemento da celebração.
+            </p>
+            <Link href="/sobre">
+              <Button variant="outline" size="lg">
+                Conheça Minha História
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold mb-6">Serviços</h2>
+            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Soluções completas e personalizadas para o seu evento perfeito
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {services.map((service, index) => {
+              const Icon = service.icon
+              return (
+                <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 bg-[#cbe7fe] rounded-full flex items-center justify-center mb-4">
+                      <Icon className="w-6 h-6 text-gray-900" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
+                    <p className="text-gray-600">{service.description}</p>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
+          <div className="text-center mt-12">
+            <Link href="/servicos">
+              <Button size="lg" className="bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
+                Ver Todos os Serviços
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline Process */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold mb-6">Como Trabalhamos</h2>
+            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Um processo estruturado e cuidadoso para garantir a perfeição do seu evento
+            </p>
+          </div>
+          <div className="max-w-4xl mx-auto">
+            {timeline.map((step, index) => (
+              <div key={index} className="flex gap-6 mb-8 last:mb-0">
+                <div className="flex flex-col items-center">
+                  <div className="w-12 h-12 rounded-full bg-[#cbe7fe] flex items-center justify-center font-bold text-gray-900">
+                    {index + 1}
+                  </div>
+                  {index < timeline.length - 1 && (
+                    <div className="w-0.5 h-full bg-gray-200 mt-2" />
+                  )}
+                </div>
+                <div className="flex-1 pb-8">
+                  <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+                  <p className="text-gray-600">{step.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold mb-6">Portfólio</h2>
+            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Alguns dos eventos que tive o privilégio de organizar
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {portfolio.slice(0, 6).map((item) => (
+              <Dialog key={item.id}>
+                <DialogTrigger asChild>
+                  <div className="relative group cursor-pointer overflow-hidden rounded-lg aspect-square">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 className="text-xl font-semibold mb-1">{item.title}</h3>
+                        <p className="text-sm text-gray-200">{item.type}</p>
+                      </div>
+                    </div>
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="relative aspect-square">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover rounded-lg"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
+                      <p className="text-gray-600 mb-4">
+                        {item.type} • {item.guests}
+                      </p>
+                      <p className="text-gray-700">{item.description}</p>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Link href="/portfolio">
+              <Button size="lg" variant="outline">
+                Ver Portfólio Completo
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-serif font-bold mb-6">Depoimentos</h2>
+            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              O que dizem sobre nosso trabalho
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index}>
+                <CardContent className="p-6">
+                  <div className="flex mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
+                  <div className="border-t pt-4">
+                    <p className="font-semibold">{testimonial.name}</p>
+                    <p className="text-sm text-gray-600">{testimonial.event}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-[#cbe7fe]">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-serif font-bold mb-6">Vamos Criar Algo Especial Juntos?</h2>
+          <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
+            Entre em contato e vamos conversar sobre o evento dos seus sonhos
+          </p>
+          <Link href="/contato">
+            <Button size="lg" className="text-lg px-8 py-6 bg-gray-900 text-white hover:bg-gray-800">
+              Solicitar Atendimento
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  )
+}
