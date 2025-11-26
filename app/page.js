@@ -448,34 +448,40 @@ export default function HomePage() {
       </section>
 
       {/* Portfolio Preview */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold mb-6">Portfólio</h2>
-            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Alguns dos eventos que tive o privilégio de organizar
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {portfolio.slice(0, 6).map((item) => (
-              <Dialog key={item.id}>
-                <DialogTrigger asChild>
-                  <div className="relative group cursor-pointer overflow-hidden rounded-lg aspect-square">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                        <h3 className="text-xl font-semibold mb-1">{item.title}</h3>
-                        <p className="text-sm text-gray-200">{item.type}</p>
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Portfólio</h2>
+              <div className="elegant-divider w-32 mx-auto mb-6" />
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Alguns dos eventos que tive o privilégio de organizar
+              </p>
+            </div>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {portfolio.slice(0, 6).map((item, index) => (
+              <ScrollReveal key={item.id} delay={index * 100}>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <div className="image-zoom relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-lg hover:shadow-2xl transition-all duration-500">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <div className="absolute bottom-0 left-0 right-0 p-8 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
+                          <p className="text-sm text-gray-200 tracking-wide">{item.type}</p>
+                        </div>
+                      </div>
+                      <div className="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <Sparkles className="w-6 h-6 text-white" />
                       </div>
                     </div>
-                  </div>
-                </DialogTrigger>
+                  </DialogTrigger>
                 <DialogContent className="max-w-4xl">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="relative aspect-square">
