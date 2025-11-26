@@ -501,16 +501,19 @@ export default function HomePage() {
                     </div>
                   </div>
                 </DialogContent>
-              </Dialog>
+                </Dialog>
+              </ScrollReveal>
             ))}
           </div>
-          <div className="text-center mt-12">
-            <Link href="/portfolio">
-              <Button size="lg" variant="outline">
-                Ver Portfólio Completo
-              </Button>
-            </Link>
-          </div>
+          <ScrollReveal delay={600}>
+            <div className="text-center mt-12">
+              <Link href="/portfolio">
+                <Button size="lg" variant="outline" className="luxury-button hover:border-[#cbe7fe] hover:bg-[#cbe7fe] hover:text-gray-900 transition-all">
+                  Ver Portfólio Completo
+                </Button>
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
