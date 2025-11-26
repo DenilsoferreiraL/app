@@ -375,38 +375,44 @@ export default function HomePage() {
       </section>
 
       {/* Services Preview */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold mb-6">Serviços</h2>
-            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Soluções completas e personalizadas para o seu evento perfeito
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Serviços</h2>
+              <div className="elegant-divider w-32 mx-auto mb-6" />
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Soluções completas e personalizadas para o seu evento perfeito
+              </p>
+            </div>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {services.map((service, index) => {
               const Icon = service.icon
               return (
-                <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 bg-[#cbe7fe] rounded-full flex items-center justify-center mb-4">
-                      <Icon className="w-6 h-6 text-gray-900" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-                    <p className="text-gray-600">{service.description}</p>
-                  </CardContent>
-                </Card>
+                <ScrollReveal key={index} delay={index * 100}>
+                  <Card className="luxury-card border-0 shadow-md hover:shadow-2xl transition-all duration-500 h-full bg-white/80 backdrop-blur-sm">
+                    <CardContent className="p-8">
+                      <div className="w-16 h-16 bg-gradient-to-br from-[#cbe7fe] to-[#b5d8f0] rounded-full flex items-center justify-center mb-6 shadow-lg">
+                        <Icon className="w-8 h-8 text-gray-900" />
+                      </div>
+                      <h3 className="text-xl font-serif font-semibold mb-3">{service.title}</h3>
+                      <p className="text-gray-600 leading-relaxed">{service.description}</p>
+                    </CardContent>
+                  </Card>
+                </ScrollReveal>
               )
             })}
           </div>
-          <div className="text-center mt-12">
-            <Link href="/servicos">
-              <Button size="lg" className="bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0]">
-                Ver Todos os Serviços
-              </Button>
-            </Link>
-          </div>
+          <ScrollReveal delay={600}>
+            <div className="text-center mt-12">
+              <Link href="/servicos">
+                <Button size="lg" className="luxury-button bg-[#cbe7fe] text-gray-900 hover:bg-[#b5d8f0] shadow-lg hover:shadow-xl px-8 py-6">
+                  Ver Todos os Serviços
+                </Button>
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
