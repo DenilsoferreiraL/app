@@ -517,46 +517,57 @@ export default function HomePage() {
       {/* Testimonials */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-serif font-bold mb-6">Depoimentos</h2>
-            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-4" />
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              O que dizem sobre nosso trabalho
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Depoimentos</h2>
+              <div className="elegant-divider w-32 mx-auto mb-6" />
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                O que dizem sobre nosso trabalho
+              </p>
+            </div>
+          </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {testimonials.map((testimonial, index) => (
-              <Card key={index}>
-                <CardContent className="p-6">
-                  <div className="flex mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-4 italic">"{testimonial.text}"</p>
-                  <div className="border-t pt-4">
-                    <p className="font-semibold">{testimonial.name}</p>
-                    <p className="text-sm text-gray-600">{testimonial.event}</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <ScrollReveal key={index} delay={index * 150}>
+                <Card className="luxury-card border-0 shadow-md hover:shadow-xl transition-all duration-500 h-full bg-gradient-to-br from-white to-gray-50">
+                  <CardContent className="p-8">
+                    <div className="flex mb-6 justify-center">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="w-5 h-5 fill-[#d4af37] text-[#d4af37] animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />
+                      ))}
+                    </div>
+                    <p className="text-gray-700 mb-6 italic leading-relaxed text-center">"{testimonial.text}"</p>
+                    <div className="border-t border-gray-200 pt-6 text-center">
+                      <p className="font-serif font-semibold text-lg">{testimonial.name}</p>
+                      <p className="text-sm text-gray-600 mt-1">{testimonial.event}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#cbe7fe]">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-serif font-bold mb-6">Vamos Criar Algo Especial Juntos?</h2>
-          <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
-            Entre em contato e vamos conversar sobre o evento dos seus sonhos
-          </p>
-          <Link href="/contato">
-            <Button size="lg" className="text-lg px-8 py-6 bg-gray-900 text-white hover:bg-gray-800">
-              Solicitar Atendimento
-            </Button>
-          </Link>
+      <section className="relative py-24 bg-gradient-to-br from-[#cbe7fe] via-[#b5d8f0] to-[#cbe7fe] overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl" />
+        </div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <ScrollReveal>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Vamos Criar Algo Especial Juntos?</h2>
+            <div className="elegant-divider w-32 mx-auto mb-8" />
+            <p className="text-xl text-gray-700 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Entre em contato e vamos conversar sobre o evento dos seus sonhos
+            </p>
+            <Link href="/contato">
+              <Button size="lg" className="luxury-button text-lg px-10 py-7 bg-gray-900 text-white hover:bg-gray-800 shadow-2xl hover:shadow-3xl hover:scale-105 transition-all duration-300">
+                Solicitar Atendimento
+              </Button>
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
 
