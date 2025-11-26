@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -68,11 +68,19 @@ export default function PortfolioPage() {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState(null)
   const [filter, setFilter] = useState('all')
+  const [loadedImages, setLoadedImages] = useState(new Set())
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
 
-  const filteredPortfolio = filter === 'all' 
-    ? portfolio 
-    : portfolio.filter(item => item.category === filter)
+  // Otimização: useMemo para evitar recálculos desnecessários
+  const filteredPortfolio = useMemo(() => {
+    return filter === 'all' 
+      ? portfolio 
+      : portfolio.filter(item => item.category === filter)
+  }, [filter])
+
+  const handleImageLoad = (id) => {
+    setLoadedImages(prev => new Set([...prev, id]))
+  }
 
   return (
     <div className="min-h-screen">
@@ -173,30 +181,44 @@ export default function PortfolioPage() {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {filteredPortfolio.map((item) => (
-              <div
-                key={item.id}
-                className="group cursor-pointer"
-                onClick={() => setSelectedItem(item)}
-              >
-                <div className="relative aspect-square overflow-hidden rounded-lg mb-4">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                      <h3 className="text-xl font-serif font-bold mb-1">{item.title}</h3>
-                      <p className="text-sm text-gray-200">{item.type}</p>
+            {filteredPortfolio.map((item) => {
+              const isLoaded = loadedImages.has(item.id)
+              return (
+                <div
+                  key={item.id}
+                  className="group cursor-pointer"
+                  onClick={() => setSelectedItem(item)}
+                >
+                  <div className="relative aspect-square overflow-hidden rounded-lg mb-4">
+                    {/* Skeleton Loading */}
+                    {!isLoaded && (
+                      <div className="absolute inset-0 bg-gray-200 animate-pulse rounded-lg">
+                        <div className="absolute inset-0 bg-gradient-to-br from-gray-300 via-gray-200 to-gray-300"></div>
+                      </div>
+                    )}
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className={`object-cover transition-all duration-500 group-hover:scale-110 ${
+                        isLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                      onLoad={() => handleImageLoad(item.id)}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <h3 className="text-xl font-serif font-bold mb-1">{item.title}</h3>
+                        <p className="text-sm text-gray-200">{item.type}</p>
+                      </div>
                     </div>
                   </div>
+                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                  <p className="text-gray-600">{item.type} • {item.guests}</p>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-gray-600">{item.type} • {item.guests}</p>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -211,7 +233,9 @@ export default function PortfolioPage() {
                   src={selectedItem.image}
                   alt={selectedItem.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover rounded-lg"
+                  priority
                 />
               </div>
               <div className="flex flex-col justify-center">

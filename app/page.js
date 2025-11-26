@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 import { Menu, X, Calendar, Heart, Users, Sparkles, CheckCircle2, Star } from 'lucide-react'
 import ScrollReveal from '@/components/ScrollReveal'
 
-const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+const whatsappNumber = '+5563992922509'
 
 const services = [
   {
@@ -298,6 +298,7 @@ function Footer() {
 export default function HomePage() {
   const [selectedImage, setSelectedImage] = useState(null)
   const [scrollY, setScrollY] = useState(0)
+  const [loadedImages, setLoadedImages] = useState(new Set())
   const heroRef = useRef(null)
 
   useEffect(() => {
@@ -307,6 +308,10 @@ export default function HomePage() {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const handleImageLoad = (id) => {
+    setLoadedImages(prev => new Set([...prev, id]))
+  }
 
   return (
     <div className="min-h-screen">
@@ -320,12 +325,21 @@ export default function HomePage() {
             transform: `translateY(${scrollY * 0.5}px)`,
           }}
         >
+          {!loadedImages.has('hero') && (
+            <div className="absolute inset-0 bg-gray-200 animate-pulse">
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-300 via-gray-200 to-gray-300"></div>
+            </div>
+          )}
           <Image
             src="https://images.unsplash.com/photo-1640439505734-3851b53e5035"
-            alt="Casamento elegante"
+            alt="Casamento elegante - Isabella Martins Cerimonialista"
             fill
-            className="object-cover scale-110"
+            sizes="100vw"
+            className={`object-cover scale-110 transition-opacity duration-500 ${
+              loadedImages.has('hero') ? 'opacity-100' : 'opacity-0'
+            }`}
             priority
+            onLoad={() => handleImageLoad('hero')}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         </div>
@@ -460,50 +474,66 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {portfolio.slice(0, 6).map((item, index) => (
-              <ScrollReveal key={item.id} delay={index * 100}>
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <div className="image-zoom relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-lg hover:shadow-2xl transition-all duration-500">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
-                        <div className="absolute bottom-0 left-0 right-0 p-8 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                          <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
-                          <p className="text-sm text-gray-200 tracking-wide">{item.type}</p>
-                        </div>
-                      </div>
-                      <div className="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-                        <Sparkles className="w-6 h-6 text-white" />
-                      </div>
-                    </div>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-4xl">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="relative aspect-square">
+            {portfolio.slice(0, 6).map((item, index) => {
+              const isLoaded = loadedImages.has(item.id)
+              return (
+                <ScrollReveal key={item.id} delay={index * 100}>
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <div className="image-zoom relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-lg hover:shadow-2xl transition-all duration-500">
+                        {/* Skeleton Loading */}
+                        {!isLoaded && (
+                          <div className="absolute inset-0 bg-gray-200 animate-pulse rounded-xl">
+                            <div className="absolute inset-0 bg-gradient-to-br from-gray-300 via-gray-200 to-gray-300"></div>
+                          </div>
+                        )}
                         <Image
                           src={item.image}
-                          alt={item.title}
+                          alt={`${item.title} - ${item.type} organizado por Isabella Martins`}
                           fill
-                          className="object-cover rounded-lg"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className={`object-cover transition-all duration-500 ${
+                            isLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
+                          loading="lazy"
+                          onLoad={() => handleImageLoad(item.id)}
                         />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500">
+                          <div className="absolute bottom-0 left-0 right-0 p-8 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
+                            <p className="text-sm text-gray-200 tracking-wide">{item.type}</p>
+                          </div>
+                        </div>
+                        <div className="absolute top-4 right-4 w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+                          <Sparkles className="w-6 h-6 text-white" />
+                        </div>
                       </div>
-                      <div className="flex flex-col justify-center">
-                        <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
-                        <p className="text-gray-600 mb-4">
-                          {item.type} • {item.guests}
-                        </p>
-                        <p className="text-gray-700">{item.description}</p>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-4xl">
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="relative aspect-square">
+                          <Image
+                            src={item.image}
+                            alt={`${item.title} - Detalhes do evento`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover rounded-lg"
+                            priority
+                          />
+                        </div>
+                        <div className="flex flex-col justify-center">
+                          <h3 className="text-2xl font-serif font-bold mb-2">{item.title}</h3>
+                          <p className="text-gray-600 mb-4">
+                            {item.type} • {item.guests}
+                          </p>
+                          <p className="text-gray-700">{item.description}</p>
+                        </div>
                       </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              </ScrollReveal>
-            ))}
+                    </DialogContent>
+                  </Dialog>
+                </ScrollReveal>
+              )
+            })}
           </div>
           <ScrollReveal delay={600}>
             <div className="text-center mt-12">
