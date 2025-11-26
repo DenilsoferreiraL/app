@@ -354,21 +354,23 @@ export default function HomePage() {
       {/* About Preview */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl font-serif font-bold mb-6">Sobre Isabella Martins</h2>
-            <div className="w-20 h-1 bg-[#cbe7fe] mx-auto mb-8" />
-            <p className="text-lg text-gray-700 mb-6">
-              Com anos de experiência na organização de eventos sofisticados, dedico-me a transformar sonhos em realidade através de uma organização impecável e atenção aos mínimos detalhes.
-            </p>
-            <p className="text-lg text-gray-700 mb-8">
-              Cada evento é único e merece ser tratado com sensibilidade, precisão e um olhar refinado que traduz sua essência em cada elemento da celebração.
-            </p>
-            <Link href="/sobre">
-              <Button variant="outline" size="lg">
-                Conheça Minha História
-              </Button>
-            </Link>
-          </div>
+          <ScrollReveal>
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Sobre Isabella Martins</h2>
+              <div className="elegant-divider w-32 mx-auto mb-8" />
+              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                Com anos de experiência na organização de eventos sofisticados, dedico-me a transformar sonhos em realidade através de uma organização impecável e atenção aos mínimos detalhes.
+              </p>
+              <p className="text-lg text-gray-700 mb-8 leading-relaxed">
+                Cada evento é único e merece ser tratado com sensibilidade, precisão e um olhar refinado que traduz sua essência em cada elemento da celebração.
+              </p>
+              <Link href="/sobre">
+                <Button variant="outline" size="lg" className="luxury-button hover:border-[#cbe7fe] hover:text-[#005303] transition-all">
+                  Conheça Minha História
+                </Button>
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
